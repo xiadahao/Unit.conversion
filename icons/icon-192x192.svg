@@ -1,0 +1,16 @@
+<svg width="192" height="192" viewBox="0 0 192 192" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="192" height="192" rx="24" fill="#4F46E5"/>
+  <g transform="translate(32, 32)">
+    <path d="M64 32L80 48L64 64M80 48H16" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M64 96L48 80L64 64M48 80H112" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="8" y="20" width="40" height="24" rx="6" fill="white" opacity="0.2"/>
+    <rect x="80" y="84" width="40" height="24" rx="6" fill="white" opacity="0.2"/>
+    <text x="28" y="36" fill="white" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle">m</text>
+    <text x="100" y="100" fill="white" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle">ft</text>
+    <circle cx="96" cy="32" r="8" fill="white" opacity="0.3"/>
+    <circle cx="32" cy="96" r="8" fill="white" opacity="0.3"/>
+    <rect x="16" y="112" width="96" height="4" rx="2" fill="white" opacity="0.2"/>
+    <text x="64" y="20" fill="white" font-family="Arial" font-size="12" font-weight="300" text-anchor="middle" opacity="0.8">1.0</text>
+    <text x="64" y="124" fill="white" font-family="Arial" font-size="12" font-weight="300" text-anchor="middle" opacity="0.8">3.28</text>
+  </g>
+</svg>

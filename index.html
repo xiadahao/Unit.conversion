@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="生活单位换算小助手 - 快速、准确、便捷的单位转换工具">
+    <meta name="keywords" content="单位换算,转换器,重量,长度,温度,体积">
+    <title id="pageTitle" data-i18n="pageTitle">生活单位换算小助手</title>
+    
+    <!-- PWA相关 -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2196F3">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.svg">
+    
+    <!-- 样式文件 -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- 预加载关键资源 -->
+    <link rel="preload" href="script.js" as="script">
+</head>
+<body>
+    <!-- 页面头部 -->
+    <header class="header">
+        <div class="container">
+            <h1 class="app-title">
+                <span class="app-icon">🔄</span>
+                <span id="appTitle" data-i18n="appTitle">生活单位换算小助手</span>
+            </h1>
+            <div class="header-controls">
+                <button class="settings-btn" id="settingsBtn" aria-label="设置">
+                    <span class="settings-icon">⚙️</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="main">
+        <div class="container">
+            <!-- 类别导航区 -->
+            <section class="category-nav" role="navigation" aria-label="单位类别选择">
+                <div class="category-scroll">
+                    <button class="category-btn active" data-category="weight" aria-pressed="true">
+                        <span class="category-icon">⚖️</span>
+                        <span class="category-text" data-i18n="categories.weight">重量</span>
+                    </button>
+                    <button class="category-btn" data-category="length" aria-pressed="false">
+                        <span class="category-icon">📏</span>
+                        <span class="category-text" data-i18n="categories.length">长度</span>
+                    </button>
+                    <button class="category-btn" data-category="temperature" aria-pressed="false">
+                        <span class="category-icon">🌡️</span>
+                        <span class="category-text" data-i18n="categories.temperature">温度</span>
+                    </button>
+                    <button class="category-btn" data-category="volume" aria-pressed="false">
+                        <span class="category-icon">🥤</span>
+                        <span class="category-text" data-i18n="categories.volume">体积</span>
+                    </button>
+                    <button class="category-btn" data-category="area" aria-pressed="false">
+                        <span class="category-icon">📐</span>
+                        <span class="category-text" data-i18n="categories.area">面积</span>
+                    </button>
+                    <button class="category-btn" data-category="time" aria-pressed="false">
+                        <span class="category-icon">⏰</span>
+                        <span class="category-text" data-i18n="categories.time">时间</span>
+                    </button>
+                    <button class="category-btn" data-category="speed" aria-pressed="false">
+                        <span class="category-icon">🚗</span>
+                        <span class="category-text" data-i18n="categories.speed">速度</span>
+                    </button>
+                    <button class="category-btn" data-category="energy" aria-pressed="false">
+                        <span class="category-icon">⚡</span>
+                        <span class="category-text" data-i18n="categories.energy">能量</span>
+                    </button>
+                    <button class="category-btn" data-category="power" aria-pressed="false">
+                        <span class="category-icon">🔌</span>
+                        <span class="category-text" data-i18n="categories.power">功率</span>
+                    </button>
+                    <button class="category-btn" data-category="pressure" aria-pressed="false">
+                        <span class="category-icon">🌪️</span>
+                        <span class="category-text" data-i18n="categories.pressure">压力</span>
+                    </button>
+                    <button class="category-btn" data-category="data" aria-pressed="false">
+                        <span class="category-icon">💾</span>
+                        <span class="category-text" data-i18n="categories.data">数据</span>
+                    </button>
+                    <button class="category-btn" data-category="angle" aria-pressed="false">
+                        <span class="category-icon">📐</span>
+                        <span class="category-text" data-i18n="categories.angle">角度</span>
+                    </button>
+                    <button class="category-btn" data-category="frequency" aria-pressed="false">
+                        <span class="category-icon">📻</span>
+                        <span class="category-text" data-i18n="categories.frequency">频率</span>
+                    </button>
+                    <button class="category-btn" data-category="fuel" aria-pressed="false">
+                        <span class="category-icon">⛽</span>
+                        <span class="category-text" data-i18n="categories.fuel">燃油</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 换算输入区 -->
+            <section class="converter-section">
+                <div class="converter-container">
+                    <!-- 输入区域 -->
+                    <div class="input-group">
+                        <label for="inputValue" class="sr-only" data-i18n="ui.inputValue">输入数值</label>
+                        <input 
+                            type="number" 
+                            id="inputValue" 
+                            class="value-input" 
+                            placeholder="输入数值"
+                            data-i18n-placeholder="ui.inputValue"
+                            step="any"
+                            autocomplete="off"
+                            aria-describedby="inputUnit"
+                        >
+                        <select id="inputUnit" class="unit-select" aria-label="选择输入单位" data-i18n-aria-label="ui.selectInputUnit">
+                            <!-- 动态生成选项 -->
+                        </select>
+                    </div>
+
+                    <!-- 交换按钮 -->
+                    <button class="swap-btn" id="swapBtn" aria-label="交换单位" data-i18n-aria-label="ui.swapUnits">
+                        <span class="swap-icon">⇄</span>
+                    </button>
+
+                    <!-- 确认转换按钮 -->
+                    <button class="convert-btn" id="convertBtn" aria-label="确认转换" data-i18n-aria-label="converter.convert">
+                        <span class="convert-icon">🔄</span>
+                        <span class="convert-text" data-i18n="converter.convert">转换</span>
+                    </button>
+
+                    <!-- 结果区域 -->
+                    <div class="output-group">
+                        <label for="outputValue" class="sr-only" data-i18n="ui.outputValue">转换结果</label>
+                        <input 
+                            type="text" 
+                            id="outputValue" 
+                            class="value-output" 
+                            placeholder="转换结果"
+                            data-i18n-placeholder="ui.outputValue"
+                            readonly
+                            aria-describedby="outputUnit"
+                        >
+                        <select id="outputUnit" class="unit-select" aria-label="选择输出单位" data-i18n-aria-label="ui.selectOutputUnit">
+                            <!-- 动态生成选项 -->
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="action-buttons">
+                    <button class="clear-btn" id="clearBtn">
+                        <span class="btn-icon">🗑️</span>
+                        <span class="btn-text" data-i18n="ui.clear">清除</span>
+                    </button>
+                    <button class="copy-btn" id="copyBtn">
+                        <span class="btn-icon">📋</span>
+                        <span class="btn-text" data-i18n="ui.copy">复制</span>
+                    </button>
+                    <button id="favoriteBtn" class="action-btn" title="收藏当前换算 (Ctrl+F)" data-i18n-title="ui.favoriteTooltip">
+                        ☆
+                    </button>
+                    <button id="batchModeBtn" class="action-btn" title="批量换算模式 (Ctrl+B)" data-i18n-title="ui.batchModeTooltip" data-i18n="ui.batchMode">
+                        📊 批量换算
+                    </button>
+                    <button id="helpBtn" class="action-btn secondary" title="显示帮助 (F1)" data-i18n-title="ui.helpTooltip">
+                        ❓ 帮助
+                    </button>
+                </div>
+            </section>
+
+            <!-- 批量换算区 -->
+            <section id="batchSection" class="batch-section" style="display: none;">
+                <div class="batch-header">
+                    <h3 data-i18n="ui.batchConversion">批量换算</h3>
+                    <p data-i18n="ui.batchDescription">在左侧输入多个数值（每行一个），右侧将显示换算结果</p>
+                </div>
+                <div class="batch-content">
+                    <div class="batch-input-area">
+                        <div class="batch-input-header">
+                            <label for="batchInput" data-i18n="ui.inputValues">输入数值</label>
+                            <button id="clearBatchBtn" class="clear-batch-btn" title="清空输入" data-i18n-title="batch.clear">
+                                <span data-i18n="batch.clear">清空</span>
+                            </button>
+                        </div>
+                        <textarea id="batchInput" placeholder="请输入数值，每行一个\n例如：\n100\n200\n300" data-i18n-placeholder="ui.batchInputPlaceholder"></textarea>
+                    </div>
+                    <div class="batch-output-area">
+                        <label for="batchOutput" data-i18n="ui.conversionResults">换算结果</label>
+                        <textarea id="batchOutput" readonly placeholder="换算结果将在这里显示" data-i18n-placeholder="ui.batchOutputPlaceholder"></textarea>
+                    </div>
+                </div>
+            </section>
+
+
+
+            <!-- 收藏夹区 -->
+            <section class="favorites-section" id="favoritesSection">
+                <div class="section-header">
+                    <h3 class="section-title" data-i18n="ui.favorites">收藏夹</h3>
+                    <div class="favorites-controls">
+                        <button id="clearFavoritesBtn" class="history-control-btn" title="清除所有收藏" data-i18n-title="ui.clearAllFavorites">
+                            🗑️ <span data-i18n="ui.clearFavorites">清除收藏</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="favorites-list" id="favoritesList">
+                    <div class="empty-state">
+                        <span class="empty-icon">⭐</span>
+                        <p class="empty-text" data-i18n="ui.noFavorites">暂无收藏记录</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 历史记录区 -->
+            <section class="history-section" id="historySection">
+                <div class="section-header">
+                    <h3 class="section-title" data-i18n="ui.conversionHistory">转换历史</h3>
+                    <div class="history-controls">
+                        <button id="importHistoryBtn" class="history-control-btn" title="导入历史记录" data-i18n-title="ui.importHistory">
+                            📥
+                        </button>
+                        <button id="exportHistoryBtn" class="history-control-btn" title="导出历史记录" data-i18n-title="ui.exportHistory">
+                            📤
+                        </button>
+                        <button class="clear-history-btn" id="clearHistoryBtn">
+                            <span class="btn-icon">🗑️</span>
+                            <span class="btn-text" data-i18n="ui.clearHistory">清除历史</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 历史记录搜索 -->
+                <div class="history-search">
+                    <input 
+                        type="text" 
+                        id="historySearchInput" 
+                        class="history-search-input" 
+                        placeholder="搜索历史记录..." 
+                        data-i18n-placeholder="ui.searchHistory"
+                        aria-label="搜索历史记录"
+                        data-i18n-aria-label="ui.searchHistory"
+                    >
+                    <span class="search-icon">🔍</span>
+                </div>
+                
+                <div class="history-list" id="historyList">
+                    <div class="empty-state">
+                        <span class="empty-icon">📝</span>
+                        <p class="empty-text" data-i18n="ui.noHistory">暂无转换记录</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">
+                © 2024 <span data-i18n="appTitle">生活单位换算小助手</span> | 
+                <a href="#" class="footer-link" data-i18n="ui.userGuide">使用帮助</a> | 
+                <a href="#" class="footer-link" data-i18n="ui.feedback">反馈建议</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- 设置面板 -->
+    <div class="settings-panel" id="settingsPanel">
+        <div class="settings-content">
+            <div class="settings-header">
+                <h3 class="settings-title" data-i18n="ui.settings">设置</h3>
+                <button class="close-btn" id="closeSettingsBtn" aria-label="关闭设置" data-i18n-aria-label="ui.closeSettings">
+                    <span class="close-icon">✕</span>
+                </button>
+            </div>
+            <div class="settings-body">
+
+                <div class="setting-group">
+                    <label class="setting-label" data-i18n="ui.precisionSetting">精度设置</label>
+                    <select class="setting-select" id="precisionSelect">
+                        <option value="2" data-i18n="ui.precision2">2位小数</option>
+                        <option value="4" data-i18n="ui.precision4">4位小数</option>
+                        <option value="6" data-i18n="ui.precision6">6位小数</option>
+                        <option value="auto" data-i18n="ui.autoPrecision">自动精度</option>
+                    </select>
+                    <div class="precision-slider-container">
+                        <input type="range" id="precisionSlider" class="precision-slider" min="2" max="10" step="1" value="4">
+                        <span class="precision-value" id="precisionValue">4</span>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label" data-i18n="ui.languageSetting">语言设置</label>
+                    <select class="setting-select" id="languageSelect">
+                        <option value="zh-CN">中文简体</option>
+                        <option value="zh-TW">中文繁体</option>
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                        <option value="fr">Français</option>
+                        <option value="de">Deutsch</option>
+                        <option value="ja">日本語</option>
+                        <option value="ko">한국어</option>
+                        <option value="ar">العربية</option>
+                        <option value="ru">Русский</option>
+                        <option value="pt">Português</option>
+                    </select>
+                </div>
+            </div>
+            <div class="settings-footer">
+                <button class="reset-btn" id="resetSettingsBtn" data-i18n="ui.resetSettings">重置设置</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 遮罩层 -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- JavaScript -->
+    <script src="i18n.js"></script>
+    <script src="script.js"></script>
+    
+    <!-- Service Worker 注册 -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js')
+                    .then(registration => {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch(registrationError => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

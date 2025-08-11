@@ -1,0 +1,11 @@
+<svg width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="96" height="96" rx="12" fill="#4F46E5"/>
+  <g transform="translate(16, 16)">
+    <path d="M32 16L40 24L32 32M40 24H8" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M32 48L24 40L32 32M24 40H56" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="10" y="20" fill="white" font-family="Arial" font-size="10" font-weight="bold">m</text>
+    <text x="44" y="44" fill="white" font-family="Arial" font-size="10" font-weight="bold">ft</text>
+    <circle cx="48" cy="16" r="4" fill="white" opacity="0.3"/>
+    <circle cx="16" cy="48" r="4" fill="white" opacity="0.3"/>
+  </g>
+</svg>
